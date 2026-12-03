@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03 15:14 IST",
+  "lastUpdated": "2026-12-03 16:45 IST",
   "stocks": [
     {
       "symbol": "BBOX",
@@ -180,7 +180,7 @@
       "grade": "B",
       "setupNotes": "Loose consolidation. Strong RS.",
       "volume": 2587507,
-      "marketCap": 1035872370688,
+      "marketCap": null,
       "rank": 13
     },
     {
