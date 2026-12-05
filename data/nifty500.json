@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05 21:59 IST",
+  "lastUpdated": "2026-12-05 22:46 IST",
   "stocks": [
     {
       "symbol": "WELSPUNLIV",
@@ -180,7 +180,7 @@
       "grade": "B",
       "setupNotes": "Loose consolidation. Strong RS.",
       "volume": 2082264,
-      "marketCap": 1046638297088,
+      "marketCap": null,
       "rank": 13
     },
     {
