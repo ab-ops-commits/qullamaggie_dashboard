@@ -1,4 +1,89 @@
 {
-  "lastUpdated": "2026-12-09 02:02 IST",
-  "stocks": []
+  "lastUpdated": "2026-12-10 03:30 IST",
+  "stocks": [
+    {
+      "symbol": "KITEX",
+      "price": 171.11,
+      "change": 4.2,
+      "adr": 6.76,
+      "priorMove": 34.0,
+      "rsRating": 100,
+      "consolidationDays": 40,
+      "grade": "A",
+      "setupNotes": "Loose consolidation. High volatility. Strong RS.",
+      "volume": 7038029,
+      "marketCap": 34136444928,
+      "rank": 1
+    },
+    {
+      "symbol": "GREAVESCOT",
+      "price": 351.6,
+      "change": 1.84,
+      "adr": 6.59,
+      "priorMove": 81.0,
+      "rsRating": 100,
+      "consolidationDays": 40,
+      "grade": "A",
+      "setupNotes": "Loose consolidation. High volatility. Strong RS.",
+      "volume": 3319979,
+      "marketCap": 81905729536,
+      "rank": 2
+    },
+    {
+      "symbol": "ICIL",
+      "price": 697.5,
+      "change": 2.96,
+      "adr": 4.39,
+      "priorMove": 54.0,
+      "rsRating": 100,
+      "consolidationDays": 40,
+      "grade": "A",
+      "setupNotes": "Loose consolidation. Strong RS.",
+      "volume": 429865,
+      "marketCap": 138142892032,
+      "rank": 3
+    },
+    {
+      "symbol": "PDSL",
+      "price": 462.45,
+      "change": -2.03,
+      "adr": 4.38,
+      "priorMove": 33.0,
+      "rsRating": 100,
+      "consolidationDays": 40,
+      "grade": "A",
+      "setupNotes": "Loose consolidation. Strong RS.",
+      "volume": 315368,
+      "marketCap": 65310289920,
+      "rank": 4
+    },
+    {
+      "symbol": "SUDEEPPHRM",
+      "price": 1614.2,
+      "change": 6.66,
+      "adr": 5.32,
+      "priorMove": 22.0,
+      "rsRating": 100,
+      "consolidationDays": 40,
+      "grade": "B",
+      "setupNotes": "Loose consolidation. Strong RS.",
+      "volume": 768601,
+      "marketCap": 182321659904,
+      "rank": 5
+    },
+    {
+      "symbol": "KMEW",
+      "price": 723.4,
+      "change": -0.1,
+      "adr": 4.61,
+      "priorMove": 22.0,
+      "rsRating": 100,
+      "consolidationDays": 40,
+      "grade": "B",
+      "setupNotes": "Loose consolidation. Strong RS.",
+      "volume": 262052,
+      "marketCap": 91742740480,
+      "rank": 6
+    }
+  ]
 }
