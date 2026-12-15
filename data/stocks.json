@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15 10:17 IST",
+  "lastUpdated": "2026-12-15 11:39 IST",
   "stocks": [
     {
       "symbol": "ANGELONE",
@@ -193,7 +193,7 @@
       "consolidationDays": 40,
       "grade": "B",
       "setupNotes": "Loose consolidation. Strong RS.",
-      "volume": 1455256,
+      "volume": 1450931,
       "marketCap": 786764726272,
       "rank": 14
     },
