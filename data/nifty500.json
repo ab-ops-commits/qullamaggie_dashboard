@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19 17:15 IST",
+  "lastUpdated": "2026-12-19 18:41 IST",
   "stocks": [
     {
       "symbol": "HEGAM",
@@ -292,7 +292,7 @@
       "grade": "B",
       "setupNotes": "Loose consolidation. Strong RS.",
       "volume": 3159818,
-      "marketCap": 1053815603200,
+      "marketCap": null,
       "rank": 21
     },
     {
