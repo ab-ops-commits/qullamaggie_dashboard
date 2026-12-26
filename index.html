@@ -188,10 +188,10 @@
                     <div class="metrics-grid">
                         <div class="metric"><div class="metric-label">ADR %</div><div class="metric-value">${s.adr.toFixed(2)}%</div></div>
                         <div class="metric"><div class="metric-label">Prior Move</div><div class="metric-value">+${s.priorMove.toFixed(0)}%</div></div>
-                        <div class="metric"><div class="metric-label">RS Rating</div><div class="metric-value">${s.rsRating}/100</div></div>
+                        <div class="metric"><div class="metric-label">RS Rating</div><div class="metric-value">${s.rsRating}/99</div></div>
                         <div class="metric"><div class="metric-label">Consol. Days</div><div class="metric-value">${s.consolidationDays}d</div></div>
                         <div class="metric"><div class="metric-label">Volume</div><div class="metric-value">${s.volume ? (s.volume/1000000).toFixed(1) + 'M' : 'N/A'}</div></div>
-                        <div class="metric"><div class="metric-label">Mkt Cap</div><div class="metric-value">${s.marketCap ? '₹' + (s.marketCap/1000).toFixed(0) + 'Cr' : 'N/A'}</div></div>
+                        <div class="metric"><div class="metric-label">Mkt Cap</div><div class="metric-value">${s.marketCap ? '₹' + Math.round(s.marketCap/10000000).toLocaleString('en-IN') + ' Cr' : 'N/A'}</div></div>
                     </div>
                     <div class="setup-notes">${s.setupNotes}</div>
                 </div>

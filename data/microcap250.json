@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25 21:29 IST",
+  "lastUpdated": "2026-12-26 19:22 IST",
   "stocks": [
     {
       "symbol": "GREAVESCOT",
@@ -7,8 +7,8 @@
       "change": 0.05,
       "adr": 5.92,
       "priorMove": 80.0,
-      "rsRating": 100,
-      "consolidationDays": 40,
+      "rsRating": 99,
+      "consolidationDays": 4,
       "grade": "A",
       "setupNotes": "Loose consolidation. Strong RS.",
       "volume": 2966932,
@@ -21,13 +21,27 @@
       "change": 0.59,
       "adr": 4.46,
       "priorMove": 32.0,
-      "rsRating": 100,
-      "consolidationDays": 40,
+      "rsRating": 96,
+      "consolidationDays": 11,
       "grade": "A",
-      "setupNotes": "Loose consolidation. Strong RS.",
+      "setupNotes": "Tight consolidation. Strong RS.",
       "volume": 406546,
       "marketCap": 68474286080,
       "rank": 2
+    },
+    {
+      "symbol": "AARTIPHARM",
+      "price": 1215.6,
+      "change": 2.01,
+      "adr": 4.38,
+      "priorMove": 29.0,
+      "rsRating": 96,
+      "consolidationDays": 14,
+      "grade": "A",
+      "setupNotes": "Tight consolidation. Strong RS.",
+      "volume": 400435,
+      "marketCap": 110230380544,
+      "rank": 3
     }
   ]
 }

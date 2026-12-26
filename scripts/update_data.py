@@ -3,6 +3,8 @@
 import yfinance as yf
 import pandas as pd
 import json
+import shutil
+from bisect import bisect_left
 from datetime import datetime
 import numpy as np
 
@@ -28,21 +30,26 @@ def calculate_prior_move(df, lookback_months=3):
     current_price = float(df['Close'].iloc[-1])
     return ((current_price - start_price) / start_price) * 100
 
-def check_consolidation(df, weeks=8):
-    days = weeks * 5
-    if len(df) < days:
-        return False, 0
-    recent = df.tail(days)
-    high = recent['High'].max()
-    low = recent['Low'].min()
-    range_pct = ((high - low) / low) * 100
-    return range_pct < 15, len(recent)
+def check_consolidation(df, weeks=8, max_range=15, min_days=10):
+    """Count the days, back from the latest bar, that fit in a range under max_range %.
 
-def calculate_rs_rating(stock_return, index_return):
-    if index_return == 0:
+    Looks back at most `weeks` weeks. Tight = the base has lasted min_days (2 weeks) or more.
+    """
+    recent = df.tail(weeks * 5)
+    high, low, days = 0, float('inf'), 0
+    for day_high, day_low in zip(recent['High'].iloc[::-1], recent['Low'].iloc[::-1]):
+        high, low = max(high, day_high), min(low, day_low)
+        if ((high - low) / low) * 100 >= max_range:
+            break
+        days += 1
+    return days >= min_days, days
+
+def calculate_rs_rating(stock_return, universe_returns):
+    """Percentile rank (1-99) of the 3-month return; universe_returns must be sorted."""
+    if len(universe_returns) < 2:
         return 50
-    rs_ratio = stock_return / index_return
-    return min(100, max(0, int(50 + (rs_ratio - 1) * 50)))
+    beaten = bisect_left(universe_returns, stock_return)
+    return int(1 + 98 * beaten / (len(universe_returns) - 1))
 
 def grade_setup(adr, prior_move, rs_rating, consol_tight, price_above_ma):
     score = 0
@@ -82,18 +89,27 @@ def grade_setup(adr, prior_move, rs_rating, consol_tight, price_above_ma):
     else:
         return 'D'
 
-def screen_stocks(symbols_list, index_symbol, output_file):
+def fetch_histories(symbols):
+    """Download 6 months of daily prices once per symbol."""
+    histories = {}
+    for symbol in symbols:
+        try:
+            df = yf.Ticker(symbol).history(period='6mo')
+            if len(df) >= 60:
+                histories[symbol] = df
+        except Exception as e:
+            print(f"Error {symbol}: {e}")
+    return histories
+
+def screen_stocks(symbols_list, histories, universe_returns, output_file):
     print(f"Screening {len(symbols_list)} stocks...")
-    # Get index data
-    index = yf.download(index_symbol, period='6mo', progress=False)
-    index_return = calculate_prior_move(index, 3)
     results = []
     for symbol in symbols_list:
         try:
-            ticker = yf.Ticker(symbol)
-            df = ticker.history(period='6mo')
-            if len(df) < 60:
+            if symbol not in histories:
                 continue
+            ticker = yf.Ticker(symbol)
+            df = histories[symbol]
             price = float(df['Close'].iloc[-1])
             if price < 20:
                 continue
@@ -101,7 +117,7 @@ def screen_stocks(symbols_list, index_symbol, output_file):
             if adr < 4:
                 continue
             prior_move = calculate_prior_move(df, 3)
-            if prior_move < 30:
+            if prior_move < 20:
                 continue
             df['SMA10'] = df['Close'].rolling(10).mean()
             df['SMA20'] = df['Close'].rolling(20).mean()
@@ -109,7 +125,7 @@ def screen_stocks(symbols_list, index_symbol, output_file):
             if not price_above_ma:
                 continue
             consol_tight, consol_days = check_consolidation(df, 8)
-            rs_rating = calculate_rs_rating(prior_move, index_return)
+            rs_rating = calculate_rs_rating(prior_move, universe_returns)
             grade = grade_setup(adr, prior_move, rs_rating, consol_tight, price_above_ma)
             if grade in ['D']:
                 continue
@@ -157,9 +173,12 @@ def screen_stocks(symbols_list, index_symbol, output_file):
     print(f"Complete. Found {len(results)} setups saved to {output_file}")
 
 if __name__ == '__main__':
+    # RS is ranked against all 750 stocks (Nifty 500 + Microcap 250)
+    histories = fetch_histories(NIFTY500_SYMBOLS + MICROCAP250_SYMBOLS)
+    universe_returns = sorted(calculate_prior_move(df, 3) for df in histories.values() if len(df) >= 63)
     # Screen Nifty 500
-    screen_stocks(NIFTY500_SYMBOLS, '^NSEI', 'data/nifty500.json')
+    screen_stocks(NIFTY500_SYMBOLS, histories, universe_returns, 'data/nifty500.json')
     # Screen Microcap 250
-    screen_stocks(MICROCAP250_SYMBOLS, '^NSEI', 'data/microcap250.json')
+    screen_stocks(MICROCAP250_SYMBOLS, histories, universe_returns, 'data/microcap250.json')
     # Also create stocks.json for backward compatibility
-    screen_stocks(NIFTY500_SYMBOLS, '^NSEI', 'data/stocks.json')
+    shutil.copyfile('data/nifty500.json', 'data/stocks.json')

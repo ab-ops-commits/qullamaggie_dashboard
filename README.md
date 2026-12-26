@@ -23,9 +23,9 @@ This dashboard automatically screens **750 stocks daily** (Nifty 500 + Microcap 
 
 ### Key Metrics Displayed
 - **ADR % (Average Daily Range):** Volatility measure over 20 days
-- **Prior Move:** Recent price momentum (20-day gain)
-- **RS (Relative Strength):** Performance vs Nifty 500 index
-- **Consolidation Days:** Number of days in tight range
+- **Prior Move:** Recent price momentum (3-month gain)
+- **RS (Relative Strength):** 3-month return ranked 1-99 against all 750 stocks (90 = beats about 90%)
+- **Consolidation Days:** Days back from the latest bar that fit within a 15% range (max 40); 10 or more counts as tight
 - **Volume:** Average daily trading volume
 - **Market Cap:** Company market capitalization
 - **Grade:** Quality rating (A+, A, B, C) based on combined factors
@@ -38,26 +38,17 @@ This dashboard automatically screens **750 stocks daily** (Nifty 500 + Microcap 
 
 ### Grading System
 
-**Grade A+ (Best Setups):**
-- ADR > 3.5%
-- Recent move > 15%
-- RS > 110 (outperforming market)
-- Consolidation: 5-15 days
+To be listed, a stock needs ADR of at least 4%, a 3-month move of at least 20%, a price of at least ₹20, and a close above its 10- and 20-day averages.
 
-**Grade A:**
-- ADR > 3%
-- Recent move > 10%
-- RS > 105
-- Consolidation: 5-20 days
+| Points | 3 | 2 | 1 |
+|---|---|---|---|
+| ADR | 6%+ | 4%+ | 3%+ |
+| 3-month move | 50%+ | 30%+ | 20%+ |
+| RS rating | 85+ | 70+ | - |
+| Tight base (10+ days within 15%) | - | Yes | - |
+| Above 10- and 20-day averages | - | Yes | - |
 
-**Grade B:**
-- ADR > 2%
-- Recent move > 5%
-- RS > 100
-- Some consolidation
-
-**Grade C:**
-- Meets minimum criteria but lower scores
+**A+** = 12 or more, **A** = 9-11, **B** = 6-8, **C** = 4-5
 
 ## 🏗️ Project Structure
 
@@ -81,7 +72,7 @@ qullamaggie_dashboard/
 ### 1. Data Collection
 - Uses `yfinance` Python library to fetch historical price data
 - Calculates technical indicators (ATR, moving averages, consolidation patterns)
-- Computes relative strength vs Nifty 500 index
+- Ranks each stock's 3-month return against all 750 stocks
 
 ### 2. Screening Logic
 For each stock:
@@ -89,14 +80,14 @@ For each stock:
 # Calculate ADR (Average Daily Range)
 adr = ((high - low) / close).rolling(20).mean() * 100
 
-# Prior move (20-day price change)
-prior_move = (close / close.shift(20) - 1) * 100
+# Prior move (3-month price change)
+prior_move = (close / close.shift(62) - 1) * 100
 
-# Relative Strength vs Nifty 500
-rs = (stock_return / nifty_return) * 100
+# Relative Strength: percentile rank (1-99) of the 3-month move across all 750 stocks
+rs = 1 + 98 * stocks_beaten / (total_stocks - 1)
 
 # Consolidation detection
-# Identifies periods where price stays within tight range
+# Counts days back from the latest bar while (high - low) / low stays under 15%
 ```
 
 ### 3. Grading & Filtering
