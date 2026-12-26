@@ -157,7 +157,7 @@
 
         function updateStats() {
             const fiveStar = allStocks.filter(s => s.grade === 'A+').length;
-            const avgADR = (allStocks.reduce((sum, s) => sum + s.adr, 0) / allStocks.length).toFixed(2);
+            const avgADR = (allStocks.reduce((sum, s) => sum + s.adr, 0) / (allStocks.length || 1)).toFixed(2);
             document.getElementById('totalSetups').textContent = allStocks.length;
             document.getElementById('fiveStarCount').textContent = fiveStar;
             document.getElementById('avgADR').textContent = avgADR + '%';
