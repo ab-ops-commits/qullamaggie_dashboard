@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26 20:17 IST",
+  "lastUpdated": "2026-12-27 18:13 IST",
   "stocks": [
     {
       "symbol": "COHANCE",
@@ -12,7 +12,7 @@
       "grade": "A",
       "setupNotes": "Loose consolidation. Strong RS.",
       "volume": 3023454,
-      "marketCap": 230013796352,
+      "marketCap": 229573771264,
       "rank": 1
     },
     {
@@ -26,7 +26,7 @@
       "grade": "A",
       "setupNotes": "Tight consolidation. Strong RS.",
       "volume": 242645,
-      "marketCap": 237222166528,
+      "marketCap": 236858540032,
       "rank": 2
     },
     {
@@ -40,7 +40,7 @@
       "grade": "B",
       "setupNotes": "Loose consolidation. Strong RS.",
       "volume": 2834344,
-      "marketCap": 113785167872,
+      "marketCap": 114826428416,
       "rank": 3
     },
     {
@@ -54,7 +54,7 @@
       "grade": "B",
       "setupNotes": "Loose consolidation. Strong RS.",
       "volume": 155907,
-      "marketCap": 244408287232,
+      "marketCap": 246154838016,
       "rank": 4
     }
   ]
